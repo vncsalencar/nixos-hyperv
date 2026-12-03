@@ -1,0 +1,20 @@
+inherits = "catppuccin_mocha"
+
+# Remove backgrounds to make transparent
+"ui.background" = { fg = "text" }
+"ui.statusline" = { fg = "subtext1" }
+"ui.statusline.inactive" = { fg = "surface2" }
+"ui.popup" = { fg = "text" }
+"ui.help" = { fg = "overlay2" }
+"ui.bufferline" = { fg = "subtext0" }
+"ui.bufferline.background" = {}
+"ui.menu" = { fg = "overlay2" }
+"ui.bufferline.active" = { fg = "mauve" }
+
+"ui.virtual.inlay-hint" = { fg = "surface1" }
+
+# Keep other backgrounds that should remain opaque
+"ui.selection" = { bg = "surface1" }
+"ui.text.focus" = {}
+"ui.cursorline.primary" = {}
+"ui.menu.selected" = { fg = "text", bg = "surface1", modifiers = ["bold"] }
