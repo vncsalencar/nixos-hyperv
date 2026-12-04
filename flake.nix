@@ -18,11 +18,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     shokai = {
-      url = "git+ssh://git@github.com/vncsalencar/shokai";
+      url = "github:vncsalencar/shokai";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Prebuilt release binaries; the channel URL serves its newest release.
-    # Fetching it needs the token in /etc/nix/rex.netrc (modules/rex.nix).
     # Follows our nixpkgs: the login server dlopens the system's PAM modules,
     # which fail to load into a binary linked against an older glibc.
     rex = {

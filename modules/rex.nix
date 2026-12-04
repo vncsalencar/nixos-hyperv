@@ -21,20 +21,5 @@ in {
       # Needs the host logged in to Tailscale with HTTPS enabled for the tailnet.
       tailscaleServe.enable = true;
     };
-
-    # Until Rex's first release the flake tarball sits behind a token. This host
-    # runs stock Nix (not Determinate), so the token goes in a netrc file that
-    # nix.conf points at. It is created by hand, outside the store:
-    #   machine pkgs.superlogical.com login rex password <TOKEN>
-    nix.settings.netrc-file = "/etc/nix/rex.netrc";
-
-    # On every rebuild, say how to add the token when it's missing
-    system.activationScripts.rexNetrcCheck.text = ''
-      if ! grep -qE '^[[:space:]]*machine[[:space:]]+pkgs\.superlogical\.com([[:space:]].*)?[[:space:]]password[[:space:]]+[^<[:space:]]' /etc/nix/rex.netrc 2>/dev/null; then
-        echo "rex: no token for pkgs.superlogical.com in /etc/nix/rex.netrc. Add it with:" >&2
-        echo "  echo 'machine pkgs.superlogical.com login rex password <TOKEN>' | sudo tee /etc/nix/rex.netrc >/dev/null" >&2
-        echo "  sudo chmod 600 /etc/nix/rex.netrc" >&2
-      fi
-    '';
   };
 }

@@ -35,7 +35,8 @@
             plugins = [ "git" "sudo" "fzf" ];
           };
           shellAliases = {
-            switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+            # --impure: modules/users.nix reads the untracked extra-users.txt
+            switch = "sudo nixos-rebuild switch --impure --flake /etc/nixos#nixos";
             ls = "lsd";
             cat = "bat";
           };

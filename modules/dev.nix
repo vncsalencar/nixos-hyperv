@@ -15,6 +15,7 @@
       devbox
       process-compose
       railway
+      gh
       heroku
 
       # C/C++ toolchain: gcc (also provides `cc`, `g++`, `c++`).
